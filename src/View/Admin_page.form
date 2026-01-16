@@ -311,6 +311,9 @@
               <Properties>
                 <Property name="text" type="java.lang.String" value="Remove Stock "/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jButton5ActionPerformed"/>
+              </Events>
             </Component>
             <Component class="javax.swing.JButton" name="jButton6">
               <Properties>
@@ -426,7 +429,7 @@
             </Container>
             <Component class="javax.swing.JButton" name="jButtonSearchDrink">
               <Properties>
-                <Property name="text" type="java.lang.String" value="Search"/>
+                <Property name="text" type="java.lang.String" value="Sort"/>
               </Properties>
               <Events>
                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jButtonSearchDrinkActionPerformed"/>
@@ -434,7 +437,7 @@
             </Component>
             <Component class="javax.swing.JButton" name="jButtonSortDrink">
               <Properties>
-                <Property name="text" type="java.lang.String" value="Sort"/>
+                <Property name="text" type="java.lang.String" value="Search"/>
               </Properties>
               <Events>
                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jButtonSortDrinkActionPerformed"/>

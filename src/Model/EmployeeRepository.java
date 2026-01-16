@@ -37,7 +37,7 @@ public class EmployeeRepository {
     public ArrayList<Employee> getAll() {
         return employees;
     }
-
+    
     public void sortByShift() {
     for (int i = 0; i < employees.size(); i++) {
         for (int j = 0; j < employees.size() - 1; j++) {

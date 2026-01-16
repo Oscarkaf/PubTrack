@@ -17,46 +17,63 @@ public class LoginControl {
         this.loginPage = loginPage;
     }
 
+    /**
+     * It validates credentials and enforces
+     * security by checking roles before granting access to system resources.
+     * This fulfills the requirement for proper system validation and UI navigation.
+     */
     public void authenticate(String username, String password) {
-        //using trim to handle accidental spaces 
-        if (username == null || username.trim().isEmpty()) {
-            JOptionPane.showMessageDialog(
-                loginPage,
-                "Username cannot be empty.",
-                "Input Error",
-                JOptionPane.ERROR_MESSAGE
-            );
-            return;
-        }
 
-        if (password == null || password.isEmpty()) {
-            JOptionPane.showMessageDialog(
-                loginPage,
-                "Password cannot be empty.",
-                "Input Error",
-                JOptionPane.ERROR_MESSAGE
-            );
-            return;
-        }
-        //ignoring case sensitivity for username but the password is case sensitive 
-        if (username.trim().equalsIgnoreCase("admin") && password.equals("admin123")) {
-            User admin = new User(username, "ADMIN");
-            openAdminPage();
-        } 
-        else if (username.trim().equalsIgnoreCase("employee") && password.equals("employee123")) {
-            User employee = new User(username, "EMPLOYEE");
-            openEmployeePage();
-        } 
-        else {
-            JOptionPane.showMessageDialog(
-                loginPage,
-                "Invalid username or password.",
-                "Login Failed",
-                JOptionPane.ERROR_MESSAGE
-            );
-        }
+        // Ensuring the username is not null or whitespace, providing clear feedback to the user.
+    if (username == null || username.trim().isEmpty()) {
+        JOptionPane.showMessageDialog(loginPage,
+            "Username cannot be empty.",
+            "Input Error",
+            JOptionPane.ERROR_MESSAGE);
+        return;
     }
 
+    // Validating that the password field is not empty before processing.
+    if (password == null || password.isEmpty()) {
+        JOptionPane.showMessageDialog(loginPage,
+            "Password cannot be empty.",
+            "Input Error",
+            JOptionPane.ERROR_MESSAGE);
+        return;
+    }
+
+    // ADMIN (hardcoded credentials )
+    if (username.trim().equalsIgnoreCase("admin") && password.equals("admin123")) {
+        openAdminPage();
+        return;
+    }
+
+    // DEFAULT EMPLOYEE (hardcoded credentials)
+    if (username.trim().equalsIgnoreCase("employee") && password.equals("employee123")) {
+        openEmployeePage();
+        return;
+    }
+
+    // REGISTERED EMPLOYEES 
+    User user = Model.UserRepository.authenticate(username, password);
+
+    if (user != null && user.getRole().equals("EMPLOYEE")) {
+        openEmployeePage();
+        return;
+    }
+
+    // Error message for invalid credentials, ensuring the user is notified of mistakes
+    JOptionPane.showMessageDialog(loginPage,
+        "Invalid username or password.",
+        "Login Failed",
+        JOptionPane.ERROR_MESSAGE);
+}
+
+
+    /**
+     * Disposes  the login screen and initializes the Admin Dashboard.
+     * This ensures only one major window remains open, maintaining system performance.
+     */
     private void openAdminPage() {
          JOptionPane.showMessageDialog(
         loginPage,
@@ -65,9 +82,12 @@ public class LoginControl {
         JOptionPane.INFORMATION_MESSAGE
     );
         new Admin_page().setVisible(true);
-        loginPage.dispose();
+        loginPage.dispose(); // Closes the login frame to free up resources
     }
 
+    /**
+     * Navigation Logic: Disposes of the login screen and initializes the Employee Dashboard.
+     */
     private void openEmployeePage() {
          JOptionPane.showMessageDialog(
         loginPage,
@@ -79,3 +99,4 @@ public class LoginControl {
         loginPage.dispose();
     }
 }
+

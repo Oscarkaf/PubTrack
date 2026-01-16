@@ -9,7 +9,8 @@ import View.Admin_page;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 /**
- *
+ *It manages the administrative logic for employee records, acting as the bridge
+ * between the Admin UI and the underlying data repository
  * @author oscarkafle
  */
 public class EmployeeControl {
@@ -20,17 +21,24 @@ public class EmployeeControl {
         this.view = view;
     }
 
+    /**
+     * Handles the 'Create' operation for the Admin Dashboard.
+     * Implements validation to ensure no empty fields or duplicate IDs are entered, 
+     * Validation and exceptional handling 
+     */
     public void hire() {
         String id = view.getEmployeeId();
         String name = view.getEmployeeName();
         String shift = view.getEmployeeShift();
         String dept = view.getEmployeeDepartment();
 
+        //validations for no empty fields 
         if (id.isEmpty() || name.isEmpty()) {
             error("ID and Name required");
             return;
         }
 
+        // Logical Check: Preventing duplicate entries
         if (!repo.add(new Employee(id, name, shift, dept))) {
             error("Duplicate employee ID");
             return;
@@ -39,6 +47,8 @@ public class EmployeeControl {
         refresh();
     }
 
+    //handles the delete part 
+    //removes employee record using id 
     public void remove() {
         if (!repo.remove(view.getEmployeeId())) {
             error("Employee not found");
@@ -47,17 +57,22 @@ public class EmployeeControl {
         refresh();
     }
 
+    //implements basic search functionality 
     public void search() {
         Employee e = repo.findById(view.getEmployeeId());
         if (e == null) {
             error("Employee not found");
             return;
         }
+        //providing clear feedback to user 
+        
         JOptionPane.showMessageDialog(view,
             e.getName() + " | " + e.getShift() + " | " + e.getDepartment());
     }
     
-    public void sortByShift() {
+    //sorts the employee list by shift 
+    
+     public void sortByShift() {
     String selectedShift = view.getEmployeeShift();
 
     DefaultTableModel model =
@@ -72,8 +87,10 @@ public class EmployeeControl {
         }
     }
 }
-
     
+
+    //handles the update operations 
+     
     public void updateEmployee() {
         Employee e = repo.findById(view.getEmployeeId());
         if (e == null) {
@@ -90,17 +107,22 @@ public class EmployeeControl {
     public void clearFields() {
         view.clearEmployeeFields();
     }
-
+    
     private void refresh() {
-        DefaultTableModel model = (DefaultTableModel) view.getEmployeeTable().getModel();
-        model.setRowCount(0);
+    DefaultTableModel model =
+        (DefaultTableModel) view.getEmployeeTable().getModel();
 
-        for (Employee e : repo.getAll()) {
-            model.addRow(new Object[]{
-                e.getId(), e.getName(), e.getShift(), e.getDepartment()
-            });
-        }
+    model.setRowCount(0);
+
+    for (Employee e : repo.getAll()) {
+        model.addRow(new Object[]{
+            e.getId(),
+            e.getName(),
+            e.getShift(),
+            e.getDepartment()
+        });
     }
+}
 
     private void error(String msg) {
         JOptionPane.showMessageDialog(view, msg, "Error", JOptionPane.ERROR_MESSAGE);

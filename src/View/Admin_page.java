@@ -7,6 +7,8 @@ package View;
 import javax.swing.JTable;
 import Control.DrinkControl;
 import Control.EmployeeControl;
+import javax.swing.ImageIcon;
+import java.awt.Image;
 
 /**
  *
@@ -47,15 +49,13 @@ public class Admin_page extends javax.swing.JFrame implements DrinkView {
         jButton11.addActionListener(e -> employeeControl.clearFields());
         jButtonSearchEmployee.addActionListener(e -> employeeControl.search());
         jButtonSortEmployee.addActionListener(e -> employeeControl.sortByShift());
-        jButtonSortDrink.addActionListener(e -> drinkControl.searchOrSort());
+        jButtonSortDrink.addActionListener(e -> drinkControl.searchDrink());
         jButton3.addActionListener(e -> {new Loginpage().setVisible(true);
         dispose();
         }
         );
-        jButtonSortEmployee.addActionListener(
-    e -> employeeControl.sortByShift()
-);
-
+        jButtonSortEmployee.addActionListener(e -> employeeControl.sortByShift());       
+        
     }
 
     /**
@@ -202,6 +202,11 @@ public class Admin_page extends javax.swing.JFrame implements DrinkView {
         jButton4.setText("Add Stock ");
 
         jButton5.setText("Remove Stock ");
+        jButton5.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton5ActionPerformed(evt);
+            }
+        });
 
         jButton6.setText("Update Stock ");
 
@@ -232,14 +237,14 @@ public class Admin_page extends javax.swing.JFrame implements DrinkView {
         ));
         jScrollPane1.setViewportView(jTable1);
 
-        jButtonSearchDrink.setText("Search");
+        jButtonSearchDrink.setText("Sort");
         jButtonSearchDrink.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jButtonSearchDrinkActionPerformed(evt);
             }
         });
 
-        jButtonSortDrink.setText("Sort");
+        jButtonSortDrink.setText("Search");
         jButtonSortDrink.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jButtonSortDrinkActionPerformed(evt);
@@ -523,14 +528,18 @@ public class Admin_page extends javax.swing.JFrame implements DrinkView {
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton9ActionPerformed
 
-    private void jButtonSortDrinkActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonSortDrinkActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButtonSortDrinkActionPerformed
-
     private void jButtonSearchDrinkActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonSearchDrinkActionPerformed
         // TODO add your handling code here:
         drinkControl.searchOrSort();
     }//GEN-LAST:event_jButtonSearchDrinkActionPerformed
+
+    private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton5ActionPerformed
+
+    private void jButtonSortDrinkActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonSortDrinkActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButtonSortDrinkActionPerformed
 
     /**
      * @param args the command line arguments
@@ -562,7 +571,8 @@ public class Admin_page extends javax.swing.JFrame implements DrinkView {
     public String getDrinkId() {
     return jTextField1.getText().trim();
     }
-
+    
+    @Override
     public String getDrinkName() {
     return jTextField2.getText().trim();
     }
